@@ -1,0 +1,21 @@
+-- People
+CREATE TABLE persons (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  name VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uniq_person_name (name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Files (many per person)
+CREATE TABLE files (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  person_id INT UNSIGNED NOT NULL,
+  path VARCHAR(500) NOT NULL,
+  uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_files_person_id (person_id),
+  CONSTRAINT fk_files_person
+    FOREIGN KEY (person_id) REFERENCES persons(id)
+    ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Files</title>
+</head>
+
+<body>
+    <h2>Upload Files for a Person</h2>
+    <form action="upload.php" method="post" enctype="multipart/form-data">
+        <label>
+            Person's Name:
+            <input type="text" name="name" required>
+        </label>
+        <br><br>
+        <label>
+            Select Files:
+            <input type="file" name="file[]" multiple required>
+        </label>
+        <br><br>
+        <button type="submit">Upload</button>
+    </form>
+</body>
+
+</html>
